@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodieHub</title>
+<!-- Bootstrap CSS + Icons + Font -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#0d6d32; --dark:#1b3a12; --light:#e4f5cf; --cream:#fdf8f2; }
+  body { font-family:'Poppins',sans-serif; background:var(--cream); }
+  .text-green { color:var(--green); }
+
+  /* NAVBAR */
+  .navbar { background:#fff; border-radius:40px; box-shadow:0 4px 15px rgba(0,0,0,.08); margin-top:12px; }
+  .navbar-brand { font-weight:800; font-size:1.6rem; }
+  .nav-link { font-weight:500; color:#222 !important; margin:0 6px; }
+  .nav-link.active { background:var(--green); color:#fff !important; border-radius:30px; padding:8px 18px !important; }
+  .search-box { background:#f1ece6; border-radius:30px; border:none; padding-left:38px; }
+  .search-wrap { position:relative; }
+  .search-wrap i { position:absolute; left:14px; top:8px; }
+  .cart-badge { position:absolute; top:-6px; right:-10px; font-size:.7rem; }
+
+  /* BUTTONS */
+  .btn-green { background:var(--green); color:#fff; border-radius:30px; font-weight:600; padding:10px 28px; }
+  .btn-green:hover { background:var(--dark); color:#fff; }
+  .btn-dark-green { background:var(--dark); color:#fff; border-radius:30px; font-weight:600; padding:10px 28px; }
+
+  /* HERO */
+  .hero h1 { font-size:3.5rem; font-weight:800; line-height:1.1; }
+  .hero-img { background:var(--light); border-radius:50% 0 0 50%; padding:20px; }
+
+  /* BREADCRUMB */
+  .breadcrumb-box { background:var(--light); border-radius:30px; padding:10px 22px; display:inline-block; }
+  .breadcrumb { margin:0; }
+  .breadcrumb a { color:#222; text-decoration:none; }
+  .breadcrumb-item.active { font-weight:600; color:#000; }
+
+  /* CARDS */
+  .food-card { border:none; border-radius:18px; box-shadow:0 4px 15px rgba(0,0,0,.08); padding:8px; }
+  .food-card img { border-radius:12px; height:180px; object-fit:cover; }
+  .tag { position:absolute; top:16px; right:16px; color:#fff; font-size:.8rem; border-radius:8px; padding:2px 8px; }
+  .veg { background:var(--green); } .nonveg { background:#e53935; }
+  .price { color:var(--green); font-weight:700; font-size:1.4rem; }
+
+  /* OFFER */
+  .offer { background:var(--light); border-radius:20px; padding:25px 40px; }
+  .offer h2 { font-weight:800; font-size:2.5rem; }
+
+  /* FOOTER */
+  footer { background:var(--dark); color:#fff; }
+  footer a { color:#fff; text-decoration:none; text-align:center; }
+  footer a.active { color:#8bd94f; }
+  .social i { font-size:1.6rem; margin-left:14px; }
+</style>
+</head>
+<body>
+
+<!-- 1. NAVBAR -->
+<div class="container">
+  <nav class="navbar navbar-expand-lg px-4">
+    <a class="navbar-brand" href="#"><i class="bi bi-cup-hot"></i> Foodie<span class="text-green">Hub</span></a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Offers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+      <div class="search-wrap me-4"><i class="bi bi-search"></i>
+        <input class="form-control search-box" placeholder="Search food...">
+      </div>
+      <a href="burger.webp" class="position-relative text-dark fs-4"><i class="bi bi-cart3"></i>
+        <span class="badge rounded-pill bg-danger cart-badge">2</span></a>
+    </div>
+  </nav>
+</div>
+
+<!-- 2. HERO -->
+<section class="hero container my-4">
+  <div class="row align-items-center">
+    <div class="col-lg-6">
+      <p class="text-green fw-semibold fs-5">— Good Food Good Mood —</p>
+      <h1>Delicious Food Delivered <span class="text-green">Fresh!</span></h1>
+      <p class="fs-5 text-secondary my-3">Order your favourite food from anywhere, anytime!</p>
+      <a href="#" class="btn btn-green btn-lg">Order Now <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="col-lg-6 hero-img text-center">
+      <img src="burger.webp" class="img-fluid" alt="Burger with fries and cola">
+    </div>
+  </div>
+</section>
+
+<!-- 3. BREADCRUMB -->
+<div class="container">
+  <div class="breadcrumb-box">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#"><i class="bi bi-house-door-fill"></i> Home</a></li>
+      <li class="breadcrumb-item"><a href="#">Menu</a></li>
+      <li class="breadcrumb-item active">Burgers</li>
+    </ol>
+  </div>
+</div>
+
+<!-- 4. MENU CARDS -->
+<section class="container my-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold display-6">Our <span class="text-green">Menu</span></h2>
+    <p class="text-secondary">Explore our tasty and healthy options</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="card food-card position-relative">
+        <img src="https://www.foodandwine.com/thmb/7BpSJWDh1s-2M2ooRPHoy07apq4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/mozzarella-pizza-margherita-FT-RECIPE0621-11fa41ceb1a5465d9036a23da87dd3d4.jpg" class="card-img-top" alt="Margherita Pizza">
+        <span class="tag veg">Veg</span>
+        <div class="card-body">
+          <h5 class="fw-semibold">Margherita Pizza</h5>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price">₹149</span>
+            <button class="btn btn-green"><i class="bi bi-cart-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card food-card position-relative">
+        <img src="https://thumbs.dreamstime.com/b/classic-homemade-cheeseburger-fresh-tasty-burger-cheese-lettuce-salad-onion-tomatoes-480944695.jpg" class="card-img-top" alt="Classic Burger">
+        <span class="tag nonveg">Non-Veg</span>
+        <div class="card-body">
+          <h5 class="fw-semibold">Classic Burger</h5>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price">₹99</span>
+            <button class="btn btn-green"><i class="bi bi-cart-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card food-card position-relative">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/034/904/621/small/savory-french-fries-cuisine-freshly-prepared-to-perfection-generative-ai-photo.jpg" class="card-img-top" alt="French Fries">
+        <span class="tag veg">Veg</span>
+        <div class="card-body">
+          <h5 class="fw-semibold">French Fries</h5>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price">₹79</span>
+            <button class="btn btn-green"><i class="bi bi-cart-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card food-card position-relative">
+        <img src="https://cdn.uengage.io/uploads/28289/image-5AV1F9-1773981730.png" class="card-img-top" alt="Chocolate Shake">
+        <span class="tag veg">Veg</span>
+        <div class="card-body">
+          <h5 class="fw-semibold">Chocolate Shake</h5>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price">₹89</span>
+            <button class="btn btn-green"><i class="bi bi-cart-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. OFFER BANNER -->
+<section class="container mb-5">
+  <div class="offer d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-4">
+      <i class="bi bi-gift-fill text-danger" style="font-size:4rem"></i>
+      <div>
+        <h2>Flat <span class="text-green">20% OFF</span></h2>
+        <p class="fs-5 mb-0">On your first order!</p>
+      </div>
+    </div>
+    <a href="#" class="btn btn-dark-green btn-lg">Order Now <i class="bi bi-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- 6. FOOTER -->
+<footer class="pt-4 pb-3">
+  <div class="container">
+    <div class="row align-items-center text-center text-lg-start gy-3">
+      <div class="col-lg-3 fs-3 fw-bold"><i class="bi bi-cup-hot"></i> Foodie<span style="color:#8bd94f">Hub</span></div>
+      <div class="col-lg-6 d-flex justify-content-center gap-4">
+        <a href="#" class="active"><i class="bi bi-house-fill fs-4 d-block"></i>Home</a>
+        <a href="#"><i class="bi bi-egg-fried fs-4 d-block"></i>Menu</a>
+        <a href="#"><i class="bi bi-info-circle-fill fs-4 d-block"></i>About</a>
+        <a href="#"><i class="bi bi-tag-fill fs-4 d-block"></i>Offers</a>
+        <a href="#"><i class="bi bi-envelope-fill fs-4 d-block"></i>Contact</a>
+      </div>
+      <div class="col-lg-3 text-lg-end social">
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-youtube"></i></a>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+      </div>
+    </div>
+    <hr>
+    <p class="text-center mb-0">© 2026 FoodieHub. All rights reserved. <i class="bi bi-heart-fill text-danger"></i></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
